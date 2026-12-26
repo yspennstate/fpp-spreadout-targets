@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fb}{\overline F}
+\newcommand{\lc}{\ell_{\mathsf c}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Passage times to fixed vertices on spread-out lines}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In first-passage percolation on the integers with edges between any two points at distance at most $\ell\ge2$, let the i.i.d.\ edge weights have a regularly varying tail of index $-\gamma$, and put $\alpha=\gamma\ell(\ell+1)/2$. Dey and Kim proved that the passage times, sampled along renewal points, obey a stable functional limit theorem when $\alpha<2$, and left open the passage times $T(0,\lfloor nt\rfloor)$ to fixed vertices. We show that for $\ell=2$ the limit holds for these as well, in the $J_1$ topology, for every $\alpha\in(0,2)$. For $\ell\ge3$ and $\alpha<2$ the rescaled processes are not tight, even in the $M_1$ topology. For $\ell\ge4$ tightness also fails in part of the range where the passage time to a single vertex is asymptotically normal; this shows that the moment condition in Ahlberg's Donsker theorem for one-dimensional graphs cannot be relaxed to a finite variance of the block times, and puts the threshold at $\gamma=1/\ell$. The change comes from comparing two counts: a single vertex is cut off by its $2\ell$ edges, while separating the two sides of the line takes $\ell(\ell+1)/2$ edges.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{def:graph}Let $\ell\ge2$ and let $G_\ell$ be the graph with vertex set $\Z$ and an edge between $x$ and $y$ whenever $1\le|x-y|\le\ell$. The edges carry i.i.d.\ weights $\omega_e\ge0$, with probability and expectation written $\Pb$ and $\E$, and
+\[
+T(x,y)=\inf_{\pi:x\to y}\sum_{e\in\pi}\omega_e
+\]
+\phantomsection\label{def:T}is the first-passage time. The model of first-passage percolation goes back to Hammersley and Welsh \cite{HW}; see \cite{ADH} for a survey. \phantomsection\label{def:tail}Throughout,
+\begin{equation}\label{eq:tail}
+\Fb(x):=\Pb(\omega_e>x)=x^{-\gamma}L(x),\qquad \gamma>0,\ L \text{ slowly varying.}
+\end{equation}
+\leavevmode\phantomsection\label{def:lc}Write $\lc=\ell(\ell+1)/2$ and $\alpha=\gamma\lc$. The number $\lc$ is the number of edges that join $\{x\le0\}$ to $\{x\ge1\}$.
+
+For essentially one-dimensional periodic graphs, a class that contains $G_\ell$, Ahlberg \cite{Ahlberg} used a regenerative structure to prove a law of large numbers, a central limit theorem and a Donsker theorem for passage times to fixed vertices, under moment conditions. Dey and Kim \cite{DK} studied $G_\ell$ at fixed $\ell$ and in particular heavy tails. They constructed renewal points (pivots) along the line, showed that the passage time between consecutive pivots has tail proportional to $\Fb(x)^{\lc}$ \cite[Lemma 3.3]{DK}, and deduced limit laws for $T(0,n)$: Gaussian when $\E\omega_e^2<\infty$ or $\gamma>2/\lc$, and $\alpha$-stable when $\gamma<2/\lc$ \cite[Theorem 1.1]{DK}. In the stable case their functional limit theorem \cite[Theorem 5.2]{DK} is stated for the passage times sampled at pivots. They point out that a fixed target may fall inside a block with a very long delay, and leave the functional limit for $T(0,\lfloor nt\rfloor)$ as an open problem \cite[Remark 5.3]{DK}.
+
+\leavevmode\phantomsection\label{def:an}The answer depends on $\ell$. Choose $a_n$ with $n\,\Fb(a_n)^{\lc}\to1$, and for a sequence $b_n$ put
+\begin{equation}\label{eq:X}
+X_n(t)=\frac{T(0,\lfloor nt\rfloor)-\lfloor nt\rfloor\, b_n}{a_n},\qquad 0\le t\le1 .
+\end{equation}
+
+\begin{theorem}[Range two]\label{thm:two}
+Let $\ell=2$ and $\alpha=3\gamma\in(0,2)$, and let $C=\min(\omega_{\{-1,1\}},\omega_{\{0,1\}},\omega_{\{0,2\}})$. There is a constant $\rho$ (defined in \eqref{eq:rho} when $\alpha\ge1$) such that with $b_n=\E[C\ind_{\{C\le a_n\}}]+\rho\,\ind_{\{\alpha\ge1\}}$ where $\ind$ is an indicator, the processes $X_n$ converge in distribution in $D[0,1]$, \phantomsection\label{def:levy}with the $J_1$ topology, to the $\alpha$-stable L\'evy process $\mathcal L_\alpha$ with
+\begin{equation}\label{eq:levy}
+\E e^{iu\mathcal L_\alpha(t)}=\exp\Big(t\int_0^\infty\big(e^{iux}-1-iux\ind_{\{x\le1\}}\big)\,\alpha x^{-\alpha-1}\,dx\Big).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Range three and more]\label{thm:three}
+Let $\ell\ge3$ and $\alpha<2$, and let $b_n$ be any sequence with $b_n=o(a_n)$. Then the laws of $X_n$ on $D[0,1]$ are not tight for the $M_1$ topology, and therefore not for $J_1$. If $\ell\ge4$, then moreover $\sup_t|X_n(t)|\to\infty$ in probability.
+\end{theorem}
+
+The centring used for the pivot process in \cite{DK} is of the size $o(a_n)$ per step, so Theorem \ref{thm:three} applies to it.
+
+\begin{theorem}[The Gaussian range]\label{thm:gauss}
+Let $\ell\ge4$ and $2/\lc<\gamma<1/\ell$. For every $\mu\in\mathbb R$ the processes $t\mapsto (T(0,\lfloor nt\rfloor)-\mu\lfloor nt\rfloor)/\sqrt n$ are not tight in $M_1$, and their suprema tend to infinity in probability.
+\end{theorem}
+
+In the range of Theorem \ref{thm:gauss} the passage time to the single vertex $n$ is asymptotically normal \cite[Theorem 1.1]{DK}. A typical target is well behaved, but among $n$ targets some are not.
+
+This complements Ahlberg's theorem. Grouping the integers into blocks of $\ell$ consecutive ones shows that $G_\ell$ is essentially one-dimensional, and there are $2\ell$ edge-disjoint paths between any two vertices. \phantomsection\label{def:Q}Let $Q$ be the minimum of $2\ell$ independent weights. By \cite[Theorem 3.4 and Remark 3.6]{Ahlberg}, if $\E Q^2<\infty$ then the Donsker theorem holds for the passage times to the vertices $\ell\lfloor nt\rfloor$. This condition holds when $\gamma>1/\ell$. The proof of Theorem \ref{thm:gauss} shows that these processes are not tight when $\gamma<1/\ell$, although for $\gamma>2/\lc$ the passage times between pivots have a finite variance. So for $\ell\ge4$ the threshold for fixed targets is $\gamma=1/\ell$, whereas for a single target it is $\gamma=2/\lc$.
+
+The two counts behind the theorems are drawn in Figure \ref{fig:graph}. A jump of the passage time of size $x$ that persists, because every later point lies behind it, needs all $\lc$ edges of a cut to exceed $x$. A vertex $m$ is reached late if the $2\ell$ edges at $m$ exceed $x$; the next vertex is not affected. Since $2\ell<\lc$ exactly when $\ell\ge4$, isolated late vertices are then far more frequent than jumps of the same size. At $\ell=3$ both counts equal $6$, and at $\ell=2$ the cut needs $3$ edges and the vertex $4$. Figure \ref{fig:paths} shows the effect.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\foreach \i in {0,...,7} \node[circle,fill,inner sep=1.6pt] (a\i) at (\i,0) {};
+\foreach \u/\v in {1/4,2/4,2/5,3/4,3/5,3/6} \draw[thick] (a\u) to[bend left=50] (a\v);
+\draw[dashed] (3.5,-0.5) -- (3.5,1.6);
+\node[below] at (3,-0.1) {$j$};
+\node[below] at (4,-0.1) {$j+1$};
+\node at (3.5,-0.9) {(a) a cut: $\lc=6$ edges};
+\begin{scope}[yshift=-3.3cm]
+\foreach \i in {0,...,7} \node[circle,fill,inner sep=1.6pt] (b\i) at (\i,0) {};
+\foreach \u/\v in {1/4,2/4,3/4,4/5,4/6,4/7} \draw[thick] (b\u) to[bend left=50] (b\v);
+\node[circle,draw,thick,inner sep=4pt] at (4,0) {};
+\node[below] at (4,-0.2) {$m$};
+\node at (3.5,-0.9) {(b) a vertex: $2\ell=6$ edges};
+\end{scope}
+\end{tikzpicture}
+\caption{Range $\ell=3$. (a) Every path from the left of $j+\frac12$ to its right uses one of the drawn edges. (b) Every path that ends at $m$ uses one of the drawn edges.}
+\label{fig:graph}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{paths.pdf}
+\caption{Simulated paths $t\mapsto (T(0,\lfloor nt\rfloor)-t\,T(0,n))/a_n$ with $\Fb(x)=x^{-\gamma}$ for $x\ge1$, $\alpha=\gamma\lc=3/2$ and $n=2^{16}$, one sample for each $\ell$. For $\ell=2$ the path has jumps and no visible needles. From $\ell=3$ on, single vertices stand out from the path, and for $\ell=5$ they dwarf it.}
+\label{fig:paths}
+\end{figure}
+
+\section{Isolated late vertices}\label{sec:spikes}
+\leavevmode\phantomsection\label{def:E}Fix $K>0$ with $\Pb(\omega_e\le K)>0$. For $m\ge2$ and $x>0$ let $E_m(x)$ be the event that all $2\ell$ edges at $m$ have weight larger than $x$, while every edge with both ends in $[m-\ell,m+\ell]\setminus\{m\}$ has weight at most $K$ (Figure \ref{fig:event}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\foreach \i/\n in {0/{m-3},1/{m-2},2/{m-1},3/{m},4/{m+1},5/{m+2},6/{m+3}} {\node[circle,fill,inner sep=1.6pt] (v\i) at (\i,0) {}; \node[below] at (\i,-0.12) {\small $\n$};}
+\foreach \u/\v in {0/3,1/3,2/3,3/4,3/5,3/6} \draw[very thick] (v\u) to[bend left=48] (v\v);
+\foreach \u/\v in {0/1,1/2,4/5,5/6} \draw[densely dotted,thick] (v\u) -- (v\v);
+\draw[densely dotted,thick] (v2) to[bend right=40] (v4);
+\node at (5.6,1.25) {\small $>x$};
+\node at (0.5,-0.75) {\small $\le K$};
+\end{tikzpicture}
+\caption{The event $E_m(x)$ for $\ell=3$: solid edges are heavier than $x$; the edges of the window that avoid $m$, some of them dotted, weigh at most $K$.}
+\label{fig:event}
+\end{figure}
+
+\begin{lemma}\label{lem:spike}
+On $E_m(x)$ we have $T(0,m)-T(0,v)\ge x-2\ell K$ for every $v\ne m$ with $|v-m|\le\ell$, and for $v=m\pm1$ the right side may be replaced by $x-(\ell+1)K$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:Tp}Let $T'$ be the passage time in the graph with the vertex $m$ deleted. Each neighbour $u$ of $m$ is joined to $m-1$ by a path of at most $\ell$ edges inside the window that avoids $m$: steps of length one if $u<m$, and the edge $\{m-1,m+1\}$ followed by steps of length one if $u>m$. Hence $T'(0,m-1)\le T'(0,u)+\ell K$. A shortest way to $m$ visits $m$ only at its end, so
+\[
+T(0,m)=\inf_u\big(T'(0,u)+\omega_{\{u,m\}}\big)\ge T'(0,m-1)-\ell K+x .
+\]
+By the same paths $T(0,v)\le T'(0,m-1)+\ell K$ for the vertices $v$ in the statement. Moreover $T(0,m-1)\le T'(0,m-1)$, and $T(0,m+1)\le T'(0,m-1)+K$ through the edge $\{m-1,m+1\}$.
+\end{proof}
+
+Let $\mathbb N$\phantomsection\label{def:N} be the set of positive integers. The events $E_m(x)$ with $m\in(2\ell+2)\mathbb N$ depend on disjoint sets of edges, hence are independent, and
+\begin{equation}\label{eq:pE}
+\Pb(E_m(x))=c\,\Fb(x)^{2\ell}
+\end{equation}
+with $c>0$ depending only on $\ell$ and $K$.
+
+\begin{proof}[Proof of Theorem \ref{thm:three}]
+Fix $d>0$ and take $x=3da_n$. By \eqref{eq:pE} and regular variation,
+\[
+n\,\Pb(E_m(3da_n))\sim c\,(3d)^{-2\ell\gamma}\; n\,\Fb(a_n)^{2\ell},\qquad \Fb(a_n)^{2\ell}=\big(\Fb(a_n)^{\lc}\big)^{2\ell/\lc}=n^{-2\ell/\lc+o(1)} .
+\]
+If $\ell=3$ then $\lc=6=2\ell$ and $n\Fb(a_n)^{6}\to1$. If $\ell\ge4$ then $2\ell<\lc$ and $n\Fb(a_n)^{2\ell}\to\infty$. So the probability that $E_m(3da_n)$ occurs for some $m<n$ stays above a positive constant when $\ell=3$ and tends to one when $\ell\ge4$. On such an event, Lemma \ref{lem:spike} and $b_n=o(a_n)$ show that for large $n$ the value $X_n(m/n)$ exceeds both $X_n((m-1)/n)$ and $X_n((m+1)/n)$ by at least $d$. The distance from $X_n(m/n)$ to the segment between the two neighbouring values is then at least $d$, and the three times differ by at most $2/n$. Hence the $M_1$ oscillation modulus of $X_n$ does not tend to zero in probability as the window shrinks, which rules out tightness \cite[Section 12.12]{Whitt}. For $\ell\ge4$ the same argument applies with $d$ arbitrary, so $\sup_t|X_n(t)|\to\infty$ in probability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:gauss}]
+Take $x=3d\sqrt n$. Then $n\,\Fb(x)^{2\ell}=n^{1-\ell\gamma+o(1)}\to\infty$ since $\gamma<1/\ell$, so with probability tending to one some $E_m(3d\sqrt n)$ with $m<n$ occurs. The linear term $\mu\lfloor nt\rfloor/\sqrt n$ changes by $o(1)$ between neighbouring times, and we conclude as before. The interval $2/\lc<\gamma<1/\ell$ is not empty exactly when $\ell\ge4$. For the processes indexed by the vertices $\ell\lfloor nt\rfloor$ one takes $m\in\ell(2\ell+2)\mathbb N$ and compares $T(0,m)$ with $T(0,m\pm\ell)$ in Lemma \ref{lem:spike}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{spikes.pdf}
+\caption{Median over $40$ samples of $\max_{2\le m<n}\big(T(0,m)-\max\{T(0,m\pm1)\}\big)_+/a_n$, with quartile bands, for $\alpha=3/2$ and $n=2^9,2^{11},\dots,2^{17}$. The faint dotted lines have the slopes $\big((\ell+1)/4-1\big)/\alpha$ that $n$ independent tails $\Fb^{2\ell}$ would give: decreasing for $\ell=2$, flat for $\ell=3$, increasing for $\ell\ge4$.}
+\label{fig:spikes}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{gauss.pdf}
+\caption{The Gaussian range: $\ell=8$ and $\gamma=0.07$, inside $(2/36,1/8)$. The largest isolated delay up to $n$, divided by $\sqrt n$ ($40$ samples per size), grows with $n$, roughly along the slope $1/(2\ell\gamma)-1/2$.}
+\label{fig:gauss}
+\end{figure}
+
+\begin{remark}[Directed edges]\label{rem:directed}
+Suppose the edges are oriented from left to right, so that only increasing paths count. A vertex is then cut off by its $\ell$ incoming edges, and the same proof shows that $\sup_t|X_n(t)|\to\infty$ in probability for every $\ell\ge2$ and $\alpha<2$, with the same $a_n$, since a cut still has $\lc$ edges and $\ell<\lc$.
+\end{remark}
+
+\section{Range two}\label{sec:two}
+\leavevmode\phantomsection\label{def:C}Let $\ell=2$. For $j\ge0$ define the cut variable
+\[
+C_j=\min\big(\omega_{\{j-1,j+1\}},\omega_{\{j,j+1\}},\omega_{\{j,j+2\}}\big),
+\]
+the smallest weight among the three edges that cross from $\{x\le j\}$ to $\{x\ge j+1\}$. The sequence $(C_j)$ is stationary, $C_j$ and $C_k$ are independent when $|j-k|\ge2$, and
+\begin{equation}\label{eq:C}
+\Pb(C_0>x)=\Fb(x)^3,\qquad \Pb(C_0>x,\,C_1>x)=\Fb(x)^5 .
+\end{equation}
+\leavevmode\phantomsection\label{def:W}Let $W_j$ be the set of the nine edges with both ends in $\{j-2,\dots,j+3\}$, and let $M_j$ be the fourth largest of their weights. Then
+\begin{equation}\label{eq:M}
+\Pb(M_j>x)\le\binom94\Fb(x)^4=126\,\Fb(x)^4 .
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+Let $I$ be an interval of integers containing $\{j-2,\dots,j+3\}$, let $d_I$ be the passage time in the graph restricted to $I$, and let $s\in I$ with $s\le j$. Then
+\[
+\big|d_I(s,j+1)-d_I(s,j)-C_j\big|\le 6M_j .
+\]
+\end{lemma}
+\begin{proof}
+Put $x=M_j$ and call an edge of $W_j$ cheap if its weight is at most $x$. At most three edges of $W_j$ are not cheap.
+
+Suppose first that $j$ and $j+1$ are joined by a path of cheap edges of $W_j$. Such a path has at most five edges, so $|d_I(s,j+1)-d_I(s,j)|\le5x$. It crosses the cut, so $C_j\le x$. The bound follows.
+
+Suppose next that they are not so joined. The three paths $(j,j+1)$, $(j,j-1,j+1)$ and $(j,j+2,j+1)$ share no edge (Figure \ref{fig:routes}), and each contains an edge which is not cheap. Hence each contains exactly one, and the four other edges $\{j-2,j-1\}$, $\{j-2,j\}$, $\{j+2,j+3\}$, $\{j+1,j+3\}$ of $W_j$ are cheap. So $j-1$ is joined to $j$ through $j-2$ by cheap edges. Then $\{j-1,j+1\}$ cannot be cheap, and therefore $\{j-1,j\}$ is. In the same way, using $j+3$, the edge $\{j,j+2\}$ is not cheap and $\{j+1,j+2\}$ is. So the three edges which are not cheap are the three edges of the cut. Going from $j$, or from $j-1$, or to $j+2$ and back, according to which cut edge attains $C_j$, gives
+\[
+d_I(s,j+1)\le d_I(s,j)+C_j+x .
+\]
+For the reverse inequality take a shortest path from $s$ to $j+1$ and the first edge $\{a,b\}$ on it with $a\le j<b$. Then $a\in\{j-1,j\}$, the weight of this edge is at least $C_j$, and $d_I(s,j)\le d_I(s,a)+x$ because $\{j-1,j\}$ is cheap. Hence $d_I(s,j+1)\ge d_I(s,a)+C_j\ge d_I(s,j)+C_j-x$.
+\end{proof}
+
+(Shortest paths exist: almost surely there are, on each side, cuts of arbitrarily large total crossing cost, so only finitely many paths compete.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1cm]
+\foreach \i/\n in {0/{j-2},1/{j-1},2/{j},3/{j+1},4/{j+2},5/{j+3}} {\node[circle,fill,inner sep=1.6pt] (w\i) at (\i,0) {}; \node[below] at (\i,-0.12) {\small $\n$};}
+\draw[very thick] (w2) -- (w3);
+\draw[very thick] (w1) to[bend left=55] (w3);
+\draw[very thick] (w2) to[bend left=55] (w4);
+\draw (w1) -- (w2);
+\draw (w3) -- (w4);
+\draw[densely dashed] (w0) -- (w1);
+\draw[densely dashed] (w4) -- (w5);
+\draw[densely dashed] (w0) to[bend right=50] (w2);
+\draw[densely dashed] (w3) to[bend right=50] (w5);
+\end{tikzpicture}
+\caption{The nine edges of $W_j$. When $j$ and $j+1$ are not joined by cheap edges, the three heavy edges drawn thick are exactly those which are not cheap.}
+\label{fig:routes}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:R}Write $R_j=T(0,j+1)-T(0,j)-C_j$. Lemma \ref{lem:local} with $I=\Z$ and $s=0$ gives $|R_j|\le6M_j$, and
+\begin{equation}\label{eq:split}
+T(0,m)=\sum_{j<m}C_j+\sum_{j<m}R_j .
+\end{equation}
+
+\begin{lemma}\label{lem:rest}
+Put $\rho=0$ if $\alpha<1$, and let $\rho$ be as in \eqref{eq:rho} otherwise. Then
+\[
+\max_{m\le n}\Big|\sum_{j<m}R_j-m\rho\Big|=o_{\Pb}(a_n).
+\]
+\end{lemma}
+\begin{proof}
+Recall that $a_n=n^{1/\alpha+o(1)}$.
+
+\emph{The case $\alpha<1$.} It is enough to bound $\sum_{j<n}M_j$. By \eqref{eq:M}, $\Pb(\max_{j<n}M_j>a_n)\le126\,n\Fb(a_n)^4\to0$, and $\E\sum_{j<n}M_j\ind_{\{M_j\le a_n\}}\le126\,n\int_0^{a_n}\Fb(x)^4dx$. If $4\gamma<1$, Karamata's theorem bounds this by a constant times $a_n\cdot n\Fb(a_n)^4=o(a_n)$. If $4\gamma\ge1$ the integral is at most $a_n^{o(1)}$, and $n\,a_n^{o(1)}=o(a_n)$ since $1/\alpha>1$.
+
+\emph{The case $\alpha\ge1$.} Now $\gamma\in[1/3,2/3)$ and $\E M_0^q<\infty$ for some $q>1$. Call a vertex $v$ \emph{forced} if $\omega_{\{v-1,v+1\}}>\omega_{\{v-1,v\}}+\omega_{\{v,v+1\}}$. \phantomsection\label{def:p}This has a positive probability $p$, the weights being unbounded, and the events for vertices of the same parity are independent. A shortest path never uses the edge jumping over a forced vertex, so a shortest path that goes from one side of a forced vertex to the other visits it.
+
+\leavevmode\phantomsection\label{def:r}For $r\ge3$ let $I=[j-r,j+r]$ and
+\[
+R_j^{(r)}=d_I(j-r,j+1)-d_I(j-r,j)-C_j .
+\]
+Lemma \ref{lem:local} gives $|R^{(r)}_j|\le6M_j$. The sequence $(R^{(r)}_j)_j$ is stationary, and two of its terms are independent when their indices differ by at least $h=2r+1$. Suppose there are forced vertices $u\in[j-r+1,j-1]$ and $v\in[j+2,j+r-1]$, and $j\ge r$. For $k\in\{j,j+1\}$ a shortest path from $0$ to $k$ visits $u$, and a shortest path from $u$ to $k$ stays in $[u,v]$, since leaving would mean passing through $u$ or $v$ twice. So $T(0,k)=T(0,u)+d_{[u,v]}(u,k)$, and the same holds for $d_I(j-r,k)$. Hence $R_j=R_j^{(r)}$.
+
+Call $j$ \emph{bad for $r$} if such $u$ or $v$ is missing; this has probability at most $Ce^{-cr}$. The same reasoning shows that $R_0^{(r)}=R_0^{(r')}$ for $r'>r$ unless $0$ is bad for $r$. By H\"older's inequality $\E|R_0^{(r)}-R_0^{(r')}|\le12\,\E\big[M_0\ind_{\{0\text{ bad for }r\}}\big]\le C'e^{-c'r}$. Therefore the limit
+\begin{equation}\label{eq:rho}
+\rho=\lim_{r\to\infty}\E R_0^{(r)}
+\end{equation}
+exists, and $|\E R_0^{(r)}-\rho|\le C'e^{-c'r}$.
+
+Take $r=\lceil A\log n\rceil$ with $A$ large. With probability tending to one, $R_j=R_j^{(r)}$ for all $r\le j<n$; the terms with $j<r$ contribute $O_{\Pb}(r)=o(a_n)$ to either sum; and $n|\E R_0^{(r)}-\rho|\to0$. So it suffices to treat $\sum_{j<m}(R_j^{(r)}-\E R_0^{(r)})$. Let $Y_j=R_j^{(r)}\ind_{\{6M_j\le a_n\}}$\phantomsection\label{def:Y}. By \eqref{eq:M}, $Y_j=R^{(r)}_j$ for all $j<n$ with probability tending to one, and
+\[
+n\,\big|\E Y_0-\E R^{(r)}_0\big|\le n\,\E\big[6M_0\ind_{\{6M_0>a_n\}}\big]=O\big(a_n\cdot n\Fb(a_n/6)^4\big)=o(a_n).
+\]
+Split the indices into $h$ classes modulo $h$. Within a class the $Y_j$ are independent. Doob's inequality in each class, followed by the Cauchy--Schwarz inequality over the classes, gives
+\[
+\E\max_{m\le n}\Big|\sum_{j<m}(Y_j-\E Y_j)\Big|^2\le 8\,h\,n\,\E Y_0^2\qquad(n\ge h).
+\]
+Since $\E Y_0^2\le a_n^{(2-4\gamma)_++o(1)}$ by \eqref{eq:M}, the right side divided by $a_n^2$ is at most $n^{1+o(1)}a_n^{-\min(4\gamma,2)}=n^{1-\min(4/3,\,2/(3\gamma))+o(1)}\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:two}]
+By \eqref{eq:split} and Lemma \ref{lem:rest},
+\[
+X_n(t)=\frac1{a_n}\sum_{j<\lfloor nt\rfloor}\Big(C_j-\E\big[C_0\ind_{\{C_0\le a_n\}}\big]\Big)+o_{\Pb}(1)
+\]
+uniformly in $t\in[0,1]$. The sequence $(C_j)$ is $m$-dependent, $C_0$ has a regularly varying tail of index $-\alpha$ with $n\Pb(C_0>a_n)\to1$ by \eqref{eq:C}, and for every $\varepsilon>0$ and $k\ne0$,
+\[
+\Pb\big(C_k>\varepsilon a_n\,\big|\,C_0>\varepsilon a_n\big)\le \Fb(\varepsilon a_n)^2\to0 .
+\]
+By Tyran-Kami\'nska's criterion for $m$-dependent sequences \cite[Corollary 1.4]{TK} the partial sum process converges in $J_1$ to $\mathcal L_\alpha$.
+\end{proof}
+
+\section{Numerical checks}\label{sec:num}
+The simulations use $\Fb(x)=x^{-\gamma}$ for $x\ge1$ and compute $T(0,\cdot)$ with Dijkstra's algorithm on $[-60\ell,n+60\ell]$. On samples with $\ell=2$, $n=10^5$ and $\gamma\in\{0.2,0.4,0.6,1.5\}$ the bound of Lemma \ref{lem:local} was tested at every $j<n$; it held everywhere, and the largest observed value of $|R_j|/M_j$ was below $3$. Lemma \ref{lem:spike} was tested by forcing the event $E_m(1000)$, with $K=40$, at $1998$ points for each of $\ell=2,3,4,5$; the inequality held at all of them. The code that produces the checks and Figures \ref{fig:paths}, \ref{fig:spikes} and \ref{fig:gauss} accompanies the paper. These computations illustrate the statements and are not used in the proofs.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{A weaker topology.} For $\ell\ge3$, do the laws of $X_n$ on $L^1[0,1]$ still converge? The needles have width $1/n$, so they may not be seen there. The proof of Lemma \ref{lem:rest} does not extend, because it uses the bound of Lemma \ref{lem:local}, which fails once a vertex can be isolated at a cost comparable to that of a cut.
+\item \emph{The critical exponent.} Let $\ell\ge4$ and $\gamma=1/\ell$. Ahlberg's condition $\E Q^2<\infty$ is sufficient, and the argument above shows failure when $x^2\,\Pb(Q>x)$ does not tend to zero. Does the Donsker theorem hold when $x^2\,\Pb(Q>x)\to0$ but $\E Q^2=\infty$, as for $L(x)^{2\ell}=1/\log x$? A single step $T(0,m)-T(0,m-1)$ can be bounded using $2\ell$ disjoint paths, but a fixed vertex may be of order $\log n$ steps away from the last pivot, and adding the one-step bounds loses that factor.
+\item \emph{The size of the needles.} \phantomsection\label{def:cn}For $\ell\ge4$ choose $c_n$ with $n\,\Fb(c_n)^{2\ell}\to1$. Do the points $\big(m/n,(T(0,m)-T(0,m-1))_+/c_n\big)$ converge to a Poisson process, and what is its intensity? Lemma \ref{lem:spike} gives only a lower bound, through one local event; an upper bound must exclude every other local configuration that delays a vertex as cheaply. At $\ell=3$ needles and cuts have the same cost and both should appear in a limit.
+\item \emph{Other one-dimensional graphs.} For an essentially one-dimensional periodic graph, is it true that the stable functional limit holds for fixed targets exactly when isolating a vertex takes more edges than separating the two ends? The argument of Theorem \ref{thm:three} should give the necessity; the proof of sufficiency given here uses three explicit disjoint paths particular to $\ell=2$.
+\item \emph{Growing range.} What happens when $\ell=\ell_n\to\infty$? Both the constant in \eqref{eq:pE} and the frequency of pivots degenerate with $\ell$, and nothing above is uniform in it.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data availability}
+The code for the simulations and checks, the values it produced and the source of this paper are at \url{https://github.com/yspennstate/fpp-spreadout-targets}. The Math Brain program is described at \url{https://github.com/yspennstate/math-brain-public}. An atlas of the Math Brain is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow. The author takes responsibility for the content of the paper.
+
+The model and the question studied here are taken from Dey and Kim \cite{DK}; the Donsker theorem for fixed targets under moment conditions is Ahlberg's \cite{Ahlberg}. A Codex agent (OpenAI, December 2026), working through a list of problems, proved the case $\ell=2$ of the functional limit for Pareto weights with $\gamma=1/2$. Its proof wrote each increment as the smallest cut weight plus a local remainder, the decomposition used here. A separate AI audit accepted that argument. A Claude agent (Anthropic, \texttt{claude-sonnet-5-6}, high reasoning effort, December 2026) proved Theorem \ref{thm:two} for general tails and Theorems \ref{thm:three} and \ref{thm:gauss}, wrote and ran the simulations on a remote computer, drew the figures and wrote the manuscript. The statements quoted from \cite{DK} were compared with version 2 of the arXiv record. No formal proof verification was used.
+
+\begin{thebibliography}{9}
+\bibitem{Ahlberg}
+D.~Ahlberg, \emph{Asymptotics of first-passage percolation on one-dimensional graphs}, Adv. in Appl. Probab. \textbf{47} (2015), 182--209. \href{https://doi.org/10.1239/aap/1427814587}{doi:10.1239/aap/1427814587}. arXiv:1107.2276.
+
+\bibitem{ADH}
+A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first-passage percolation}, University Lecture Series 68, American Mathematical Society, Providence, 2017. arXiv:1511.03262.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{DK}
+P.~S.~Dey and D.~Kim, \emph{First-passage percolation on spread-out line graphs: microscopic regime}, arXiv:2607.28865, version 2, 2026. \url{https://arxiv.org/abs/2607.28865}.
+
+\bibitem{HW}
+J.~M.~Hammersley and D.~J.~A.~Welsh, \emph{First-passage percolation, subadditive processes, stochastic networks, and generalized renewal theory}, in Bernoulli, Bayes, Laplace Anniversary Volume, Springer, 1965, 61--110. \href{https://doi.org/10.1007/978-3-642-99884-3_7}{doi:10.1007/978-3-642-99884-3\_7}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{TK}
+M.~Tyran-Kami\'nska, \emph{Convergence to L\'evy stable processes under some weak dependence conditions}, Stochastic Process. Appl. \textbf{120} (2010), 1629--1650. \href{https://doi.org/10.1016/j.spa.2010.05.010}{doi:10.1016/j.spa.2010.05.010}. arXiv:0907.1185.
+
+\bibitem{Whitt}
+W.~Whitt, \emph{Stochastic-Process Limits}, Springer, New York, 2002. \href{https://doi.org/10.1007/b97479}{doi:10.1007/b97479}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\begin{longtable}{@{}p{0.17\linewidth}p{0.47\linewidth}p{0.10\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+$\ell$, $G_\ell$, $\Z$ & range; the spread-out line on the integers & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:graph]{p.~\pageref*{def:graph}}}\\
+\\
+$\omega_e$, $\Pb$, $\E$ & weight of an edge; probability and expectation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:graph]{p.~\pageref*{def:graph}}}\\
+\\
+$T(x,y)$, $\pi$ & first-passage time; a path & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+\\
+$\Fb$, $\gamma$, $L$ & tail of the weights, its index and slowly varying factor & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:tail]{p.~\pageref*{def:tail}}}\\
+\\
+$\lc$, $\alpha$ & number of edges in a cut; $\gamma\lc$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:lc]{p.~\pageref*{def:lc}}}\\
+\\
+$a_n$, $b_n$ & scale of the fluctuations; centring per step & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:an]{p.~\pageref*{def:an}}}\\
+\\
+$X_n$ & rescaled passage times to fixed vertices & \hyperref[sec:intro]{\S\ref*{sec:intro}} & (\ref*{eq:X}), \mbox{\hyperref[eq:X]{p.~\pageref*{eq:X}}}\\
+\\
+$\mathcal L_\alpha$, $\ind$ & the limiting stable process; indicator & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:levy]{p.~\pageref*{def:levy}}}\\
+\\
+$\mu$ & a centring constant in the Gaussian range & \hyperref[sec:intro]{\S\ref*{sec:intro}} & Thm.~\ref*{thm:gauss}, \mbox{\hyperref[thm:gauss]{p.~\pageref*{thm:gauss}}}\\
+\\
+$Q$ & minimum of $2\ell$ independent weights & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:Q]{p.~\pageref*{def:Q}}}\\
+\\
+$K$, $E_m(x)$ & a light level; the event that $m$ is cut off at level $x$ & \hyperref[sec:spikes]{\S\ref*{sec:spikes}} & \mbox{\hyperref[def:E]{p.~\pageref*{def:E}}}\\
+\\
+$\mathbb N$ & positive integers & \hyperref[sec:spikes]{\S\ref*{sec:spikes}} & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\
+\\
+$T'$ & passage time with the vertex $m$ deleted & \hyperref[sec:spikes]{\S\ref*{sec:spikes}} & \mbox{\hyperref[def:Tp]{p.~\pageref*{def:Tp}}}\\
+\\
+$C_j$ & smallest weight of the cut between $j$ and $j+1$ & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\
+\\
+$W_j$, $M_j$ & nine local edges; fourth largest of their weights & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\
+\\
+$I$, $d_I$, $s$ & an interval, its passage time, a source in it & \hyperref[sec:two]{\S\ref*{sec:two}} & Lem.~\ref*{lem:local}, \mbox{\hyperref[lem:local]{p.~\pageref*{lem:local}}}\\
+\\
+$R_j$ & increment minus cut variable & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\
+\\
+$p$ & probability that a vertex is forced & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:p]{p.~\pageref*{def:p}}}\\
+\\
+$r$, $R_j^{(r)}$, $h$ & window radius; local version of $R_j$; $2r+1$ & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:r]{p.~\pageref*{def:r}}}\\
+\\
+$\rho$ & mean correction per step & \hyperref[sec:two]{\S\ref*{sec:two}} & (\ref*{eq:rho}), \mbox{\hyperref[eq:rho]{p.~\pageref*{eq:rho}}}\\
+\\
+$Y_j$ & truncated local increment & \hyperref[sec:two]{\S\ref*{sec:two}} & \mbox{\hyperref[def:Y]{p.~\pageref*{def:Y}}}\\
+\\
+$c_n$ & scale of the needles & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[def:cn]{p.~\pageref*{def:cn}}}\\
+\\
+$J_1$, $M_1$ & Skorokhod topologies on $D[0,1]$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & Thm.~\ref*{thm:two}, \mbox{\hyperref[thm:two]{p.~\pageref*{thm:two}}}\\
+\\
+\bottomrule
+\end{longtable}
+
+\end{document}

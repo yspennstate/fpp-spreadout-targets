@@ -1,0 +1,189 @@
+{
+ "source": "39e1f8e840ce5fbd582292b2614118e5f13008d3fcb763495fc9a1ae27f64859",
+ "items": {
+  "70:target-row-3@def:T": {
+   "row": 3,
+   "reason": "Defined by the displayed infimum just before the anchor"
+  },
+  "70:target-row-23@thm:two": {
+   "row": 23,
+   "reason": "Skorokhod topologies named in the theorem statements"
+  },
+  "64:C@sec:intro": {
+   "row": 0,
+   "reason": "one theorem local copy of the cut variable"
+  },
+  "64:j@sec:two": {
+   "row": 0,
+   "reason": "local index of a bad site inside one proof"
+  },
+  "70:n": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:t": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:x^{-\\gamma}": {
+   "row": 4,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:\\omega": {
+   "row": 2,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:D": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:e^{iu\\mathcalL_\\alpha(t)}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:e^{iux}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:i": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:u": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:d": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:o": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:\\mathbbR": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:Q^2": {
+   "row": 10,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:m": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:v": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:c": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:n^{-2\\ell/\\lc+o(1)}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:n^{1-\\ell\\gamma+o(1)}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:C_k": {
+   "row": 14,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:k": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:C_0": {
+   "row": 14,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:a": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:b": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:o_\\Pb": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:n^{1/\\alpha+o(1)}": {
+   "row": 6,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:a_n^{o(1)}": {
+   "row": 6,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:q": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:R^{(r)}_j": {
+   "row": 19,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:e^{-cr}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:R_0^{(r)}": {
+   "row": 19,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:R_0^{(r')}": {
+   "row": 19,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:M_0": {
+   "row": 15,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:C'": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:e^{-c'r}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:A": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:O_\\Pb": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:O": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:Y_0^2": {
+   "row": 21,
+   "reason": "instance of the family listed in that table row"
+  },
+  "70:n^{1+o(1)}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:n^{1-\\min(4/3,2/(3\\gamma))+o(1)}": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:\\varepsilon": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  },
+  "70:x^2": {
+   "row": 0,
+   "reason": "standard or local symbol explained where it appears"
+  }
+ }
+}
