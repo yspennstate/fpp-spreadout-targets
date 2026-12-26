@@ -8,3 +8,5 @@ Gaussian range for l >= 4.
 - `main.tex`, `main.pdf`: the paper.
 - `code/fpp.py`: the simulations and checks (numpy, scipy, matplotlib);
   `code/checks.json` holds the values it produced.
+
+DOI: https://doi.org/10.5281/zenodo.25645738
